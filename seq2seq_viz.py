@@ -360,7 +360,7 @@ def main(s):
 
 
     if os.environ.get("SUMMARY"):
-        import json
+        import json, sys
         limit = int(os.environ.get("SUMMARY_N", 0))
         pool = [w for w in testing_input if len(w) <= 8]
         n_long = len(testing_input) - len(pool)
