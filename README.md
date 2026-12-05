@@ -123,3 +123,7 @@ Joudy El Gayar: bidirectional encoder runs, error analysis, CER and sacreBLEU sc
 Bashar Talafha, Analle Abuammar and Mahmoud Al-Ayyoub. ATAR: Attention-based LSTM for Arabizi transliteration.
 International Journal of Electrical and Computer Engineering (IJECE), 11(3), 2327-2334, June 2021.
 ```
+
+## AI use disclosure
+
+Claude (Anthropic) was used as an assistant in this project. It helped write code, including this README and the demo display script (`demo_show.sh`), and it sped up the creation of the slides, the poster and the website, including their layout, wording and the checking of reported numbers against our result files. We thoroughly reviewed every piece of code and text it produced before using it, and we take responsibility for all of it. The experiments, results, statistics and conclusions are our own.
