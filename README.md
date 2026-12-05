@@ -21,13 +21,15 @@ Tested with Python 3.12.15 on Linux (WSL).
 | h5py | 3.14.0 |
 | openpyxl | 3.1.5 |
 | sacrebleu | 2.6.0 |
+| arabic-reshaper | 3.1.0 |
+| python-bidi | 0.6.12 |
 
 Installation:
 
 ```
 python -m venv atar
 source atar/bin/activate
-pip install tensorflow==2.21.0 tf_keras==2.21.0 keras==3.15.1 numpy pandas scipy matplotlib h5py openpyxl sacrebleu==2.6.0
+pip install tensorflow==2.21.0 tf_keras==2.21.0 keras==3.15.1 numpy pandas scipy matplotlib h5py openpyxl sacrebleu==2.6.0 arabic-reshaper==3.1.0 python-bidi==0.6.12
 ```
 
 `seq2seq.py` sets `TF_USE_LEGACY_KERAS=1` itself, so no extra setting is needed. A GPU is optional: a single run takes minutes.
@@ -45,10 +47,10 @@ Trained weights are saved as `weights.h5` inside each run folder under `logs/` (
 ## Quick start: demo
 
 ```
-bash demo.sh tamam kefak 7elo
+bash demo_show.sh tamam kefak 7elo
 ```
 
-This loads the trained model for seed 57 (global attention, early stopping on validation accuracy) and prints the Arabic transliteration of each word. With no words it prompts for input.
+`demo_show.sh` runs `demo.sh` and reorders and joins the Arabic letters so they display correctly in terminals without right-to-left support (it needs arabic-reshaper and python-bidi). `demo.sh` alone prints the same text in logical order. It loads the trained model for seed 57 (global attention, early stopping on validation accuracy) and prints the Arabic transliteration of each word. With no words it prompts for input.
 
 Options:
 
@@ -103,7 +105,7 @@ bash shapley.sh --attn global --seed 51
 | `seq2seq.py` | Training and evaluation (all variants) |
 | `seq2seq_viz.py` | Demo and explainability (attention, occlusion, Shapley) |
 | `models/encoding.py` | Character encoding (sorted, so the letter-to-index map is identical in every process) |
-| `demo.sh`, `shapley.sh` | Demo and explainability launchers |
+| `demo.sh`, `demo_show.sh`, `shapley.sh` | Demo (plain and terminal-friendly) and explainability launchers |
 | `run_*.sh` | Training queues used for the report |
 | `final_table.py`, `analyze_runs.py`, `vote_compare.py`, `length_pred.py`, `conf_check.py` | Result tables and statistics |
 | `logs/` | One folder per run |
